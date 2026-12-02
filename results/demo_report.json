@@ -1,0 +1,6837 @@
+{
+  "acts": [
+    {
+      "label": "act1",
+      "name": "M1 fixed->negotiate switch with topology change",
+      "metrics": {
+        "name": "M1 fixed->negotiate switch with topology change",
+        "mode": "fixed",
+        "horizon_slots": 96,
+        "frames": 12,
+        "senders": [
+          "A",
+          "B"
+        ],
+        "arrived": {
+          "A": 12,
+          "B": 12
+        },
+        "delivered": {
+          "A": 12,
+          "B": 12
+        },
+        "transmitted": {
+          "A": 12,
+          "B": 12
+        },
+        "collision_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "timeout_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "idle_grants": {
+          "A": 0,
+          "B": 0
+        },
+        "totals": {
+          "arrived": 24,
+          "delivered": 24,
+          "collision_loss": 0,
+          "timeout_loss": 0,
+          "lost": 0,
+          "collision_slots": 0,
+          "collision_event_slots": [],
+          "double_booking_violations": 0,
+          "safety_ok": true,
+          "reconfig_records": 3,
+          "collision_windows": 0,
+          "windows_with_realized_collisions": 0,
+          "realized_window_slot_hits": 0,
+          "mean_latency_slots": 0.5,
+          "throughput_packets_per_slot": 0.25,
+          "throughput_packets_per_frame": 2.0,
+          "delivery_ratio": 1.0,
+          "loss_ratio": 0.0,
+          "collision_loss_ratio": 0.0,
+          "timeout_loss_ratio": 0.0
+        }
+      },
+      "accounting": {
+        "arrived": 24,
+        "delivered": 24,
+        "collision": 0,
+        "timeout": 0,
+        "still_queued": 0,
+        "sum_outcomes": 24,
+        "transmitted": 24,
+        "delivered_plus_collision": 24
+      },
+      "topology_history": [
+        {
+          "at_slot": 0,
+          "edges": [
+            "A-R",
+            "B-R"
+          ]
+        },
+        {
+          "at_slot": 32,
+          "edges": [
+            "A-B",
+            "A-R",
+            "B-R"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "seq": 1,
+          "at_slot": 0,
+          "frame": 0,
+          "trigger": "initial",
+          "mode_before": null,
+          "mode_after": "fixed",
+          "topology_before": [
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-R",
+            "B-R"
+          ],
+          "old_arrangement": null,
+          "new_arrangement": "G1",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "",
+          "collision_windows": [],
+          "static_violations": [],
+          "negotiation": null
+        },
+        {
+          "seq": 2,
+          "at_slot": 32,
+          "frame": 4,
+          "trigger": "topology_change",
+          "mode_before": "fixed",
+          "mode_after": "fixed",
+          "topology_before": [
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-R",
+            "B-R",
+            "A-B"
+          ],
+          "old_arrangement": "G1",
+          "new_arrangement": "G2",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "A and B move into mutual audibility",
+          "collision_windows": [],
+          "static_violations": [],
+          "negotiation": null
+        },
+        {
+          "seq": 3,
+          "at_slot": 48,
+          "frame": 6,
+          "trigger": "mode_switch",
+          "mode_before": "fixed",
+          "mode_after": "negotiate",
+          "topology_before": [
+            "A-B",
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-B",
+            "A-R",
+            "B-R"
+          ],
+          "old_arrangement": "G2",
+          "new_arrangement": "G3",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "switch fixed planning -> neighbor negotiation",
+          "collision_windows": [],
+          "static_violations": [],
+          "negotiation": {
+            "protocol": "claim-exchange-over-neighbor-links",
+            "topology_edges": [
+              "A-B",
+              "A-R",
+              "B-R"
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "claims": [
+                  {
+                    "phase": 0,
+                    "receiver": "R",
+                    "sender": "A"
+                  },
+                  {
+                    "phase": 1,
+                    "receiver": "R",
+                    "sender": "B"
+                  }
+                ],
+                "messages": [
+                  {
+                    "from": "A",
+                    "to": "B",
+                    "type": "CLAIM",
+                    "phase": "0",
+                    "receiver": "R"
+                  },
+                  {
+                    "from": "A",
+                    "to": "R",
+                    "type": "CLAIM",
+                    "phase": "0",
+                    "receiver": "R"
+                  },
+                  {
+                    "from": "B",
+                    "to": "A",
+                    "type": "CLAIM",
+                    "phase": "1",
+                    "receiver": "R"
+                  },
+                  {
+                    "from": "B",
+                    "to": "R",
+                    "type": "CLAIM",
+                    "phase": "1",
+                    "receiver": "R"
+                  }
+                ],
+                "committed": [
+                  {
+                    "phase": 0,
+                    "receiver": "R",
+                    "sender": "A"
+                  },
+                  {
+                    "phase": 1,
+                    "receiver": "R",
+                    "sender": "B"
+                  }
+                ],
+                "rejected": []
+              }
+            ],
+            "committed": [
+              {
+                "phase": 0,
+                "receiver": "R",
+                "sender": "A"
+              },
+              {
+                "phase": 1,
+                "receiver": "R",
+                "sender": "B"
+              }
+            ],
+            "unmet_demands": {}
+          }
+        }
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "slots": "0-7",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 1,
+          "slots": "8-15",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 2,
+          "slots": "16-23",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 3,
+          "slots": "24-31",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 4,
+          "slots": "32-39",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 5,
+          "slots": "40-47",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 6,
+          "slots": "48-55",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 7,
+          "slots": "56-63",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 8,
+          "slots": "64-71",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 9,
+          "slots": "72-79",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 10,
+          "slots": "80-87",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 11,
+          "slots": "88-95",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        }
+      ],
+      "slot_trace": [
+        {
+          "slot": 0,
+          "frame": 0,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 0,
+              "src": "A",
+              "dst": "R",
+              "pid": 0,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            0
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 1,
+          "frame": 0,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 1,
+              "src": "B",
+              "dst": "R",
+              "pid": 1,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            1
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 2,
+          "frame": 0,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 3,
+          "frame": 0,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 4,
+          "frame": 0,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 5,
+          "frame": 0,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 6,
+          "frame": 0,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 7,
+          "frame": 0,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 8,
+          "frame": 1,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 8,
+              "src": "A",
+              "dst": "R",
+              "pid": 2,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            2
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 9,
+          "frame": 1,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 9,
+              "src": "B",
+              "dst": "R",
+              "pid": 3,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            3
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 10,
+          "frame": 1,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 11,
+          "frame": 1,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 12,
+          "frame": 1,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 13,
+          "frame": 1,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 14,
+          "frame": 1,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 15,
+          "frame": 1,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 16,
+          "frame": 2,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 16,
+              "src": "A",
+              "dst": "R",
+              "pid": 4,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            4
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 17,
+          "frame": 2,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 17,
+              "src": "B",
+              "dst": "R",
+              "pid": 5,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            5
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 18,
+          "frame": 2,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 19,
+          "frame": 2,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 20,
+          "frame": 2,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 21,
+          "frame": 2,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 22,
+          "frame": 2,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 23,
+          "frame": 2,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 24,
+          "frame": 3,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 24,
+              "src": "A",
+              "dst": "R",
+              "pid": 6,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            6
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 25,
+          "frame": 3,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 25,
+              "src": "B",
+              "dst": "R",
+              "pid": 7,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            7
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 26,
+          "frame": 3,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 27,
+          "frame": 3,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 28,
+          "frame": 3,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 29,
+          "frame": 3,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 30,
+          "frame": 3,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 31,
+          "frame": 3,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 32,
+          "frame": 4,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 32,
+              "src": "A",
+              "dst": "R",
+              "pid": 8,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            8
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 33,
+          "frame": 4,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 33,
+              "src": "B",
+              "dst": "R",
+              "pid": 9,
+              "aid": "G2",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            9
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 34,
+          "frame": 4,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 35,
+          "frame": 4,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 36,
+          "frame": 4,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 37,
+          "frame": 4,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 38,
+          "frame": 4,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 39,
+          "frame": 4,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 40,
+          "frame": 5,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 40,
+              "src": "A",
+              "dst": "R",
+              "pid": 10,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            10
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 41,
+          "frame": 5,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 41,
+              "src": "B",
+              "dst": "R",
+              "pid": 11,
+              "aid": "G2",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            11
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 42,
+          "frame": 5,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 43,
+          "frame": 5,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 44,
+          "frame": 5,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 45,
+          "frame": 5,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 46,
+          "frame": 5,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 47,
+          "frame": 5,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 48,
+          "frame": 6,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 48,
+              "src": "A",
+              "dst": "R",
+              "pid": 12,
+              "aid": "G3",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            12
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 49,
+          "frame": 6,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 49,
+              "src": "B",
+              "dst": "R",
+              "pid": 13,
+              "aid": "G3",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            13
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 50,
+          "frame": 6,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 51,
+          "frame": 6,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 52,
+          "frame": 6,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 53,
+          "frame": 6,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 54,
+          "frame": 6,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 55,
+          "frame": 6,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 56,
+          "frame": 7,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 56,
+              "src": "A",
+              "dst": "R",
+              "pid": 14,
+              "aid": "G3",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            14
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 57,
+          "frame": 7,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 57,
+              "src": "B",
+              "dst": "R",
+              "pid": 15,
+              "aid": "G3",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            15
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 58,
+          "frame": 7,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 59,
+          "frame": 7,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 60,
+          "frame": 7,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 61,
+          "frame": 7,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 62,
+          "frame": 7,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 63,
+          "frame": 7,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 64,
+          "frame": 8,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 64,
+              "src": "A",
+              "dst": "R",
+              "pid": 16,
+              "aid": "G3",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            16
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 65,
+          "frame": 8,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 65,
+              "src": "B",
+              "dst": "R",
+              "pid": 17,
+              "aid": "G3",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            17
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 66,
+          "frame": 8,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 67,
+          "frame": 8,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 68,
+          "frame": 8,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 69,
+          "frame": 8,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 70,
+          "frame": 8,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 71,
+          "frame": 8,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 72,
+          "frame": 9,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 72,
+              "src": "A",
+              "dst": "R",
+              "pid": 18,
+              "aid": "G3",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            18
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 73,
+          "frame": 9,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 73,
+              "src": "B",
+              "dst": "R",
+              "pid": 19,
+              "aid": "G3",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            19
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 74,
+          "frame": 9,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 75,
+          "frame": 9,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 76,
+          "frame": 9,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 77,
+          "frame": 9,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 78,
+          "frame": 9,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 79,
+          "frame": 9,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 80,
+          "frame": 10,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 80,
+              "src": "A",
+              "dst": "R",
+              "pid": 20,
+              "aid": "G3",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            20
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 81,
+          "frame": 10,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 81,
+              "src": "B",
+              "dst": "R",
+              "pid": 21,
+              "aid": "G3",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            21
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 82,
+          "frame": 10,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 83,
+          "frame": 10,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 84,
+          "frame": 10,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 85,
+          "frame": 10,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 86,
+          "frame": 10,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 87,
+          "frame": 10,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 88,
+          "frame": 11,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 88,
+              "src": "A",
+              "dst": "R",
+              "pid": 22,
+              "aid": "G3",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            22
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 89,
+          "frame": 11,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 89,
+              "src": "B",
+              "dst": "R",
+              "pid": 23,
+              "aid": "G3",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            23
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 90,
+          "frame": 11,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 91,
+          "frame": 11,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 92,
+          "frame": 11,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 93,
+          "frame": 11,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 94,
+          "frame": 11,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 95,
+          "frame": 11,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        }
+      ],
+      "monitor_violations": []
+    },
+    {
+      "label": "act2",
+      "name": "R1 reuse-flip topology change / negotiate",
+      "metrics": {
+        "name": "R1 reuse-flip topology change / negotiate",
+        "mode": "negotiate",
+        "horizon_slots": 48,
+        "frames": 6,
+        "senders": [
+          "A",
+          "B"
+        ],
+        "arrived": {
+          "A": 6,
+          "B": 6
+        },
+        "delivered": {
+          "A": 4,
+          "B": 4
+        },
+        "transmitted": {
+          "A": 6,
+          "B": 6
+        },
+        "collision_loss": {
+          "A": 2,
+          "B": 2
+        },
+        "timeout_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "idle_grants": {
+          "A": 0,
+          "B": 0
+        },
+        "totals": {
+          "arrived": 12,
+          "delivered": 8,
+          "collision_loss": 4,
+          "timeout_loss": 0,
+          "lost": 4,
+          "collision_slots": 2,
+          "collision_event_slots": [
+            16,
+            24
+          ],
+          "double_booking_violations": 0,
+          "safety_ok": true,
+          "reconfig_records": 2,
+          "collision_windows": 1,
+          "windows_with_realized_collisions": 1,
+          "realized_window_slot_hits": 2,
+          "mean_latency_slots": 0.25,
+          "throughput_packets_per_slot": 0.166667,
+          "throughput_packets_per_frame": 1.333333,
+          "delivery_ratio": 0.666667,
+          "loss_ratio": 0.333333,
+          "collision_loss_ratio": 0.333333,
+          "timeout_loss_ratio": 0.0
+        }
+      },
+      "accounting": {
+        "arrived": 12,
+        "delivered": 8,
+        "collision": 4,
+        "timeout": 0,
+        "still_queued": 0,
+        "sum_outcomes": 12,
+        "transmitted": 12,
+        "delivered_plus_collision": 12
+      },
+      "topology_history": [
+        {
+          "at_slot": 0,
+          "edges": [
+            "A-R1",
+            "B-R2"
+          ]
+        },
+        {
+          "at_slot": 16,
+          "edges": [
+            "A-R1",
+            "A-R2",
+            "B-R1",
+            "B-R2"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "seq": 1,
+          "at_slot": 0,
+          "frame": 0,
+          "trigger": "initial",
+          "mode_before": null,
+          "mode_after": "negotiate",
+          "topology_before": [
+            "A-R1",
+            "B-R2"
+          ],
+          "topology_after": [
+            "A-R1",
+            "B-R2"
+          ],
+          "old_arrangement": null,
+          "new_arrangement": "G1",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "",
+          "collision_windows": [],
+          "static_violations": [],
+          "negotiation": {
+            "protocol": "claim-exchange-over-neighbor-links",
+            "topology_edges": [
+              "A-R1",
+              "B-R2"
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "claims": [
+                  {
+                    "phase": 0,
+                    "receiver": "R1",
+                    "sender": "A"
+                  },
+                  {
+                    "phase": 0,
+                    "receiver": "R2",
+                    "sender": "B"
+                  }
+                ],
+                "messages": [
+                  {
+                    "from": "A",
+                    "to": "R1",
+                    "type": "CLAIM",
+                    "phase": "0",
+                    "receiver": "R1"
+                  },
+                  {
+                    "from": "B",
+                    "to": "R2",
+                    "type": "CLAIM",
+                    "phase": "0",
+                    "receiver": "R2"
+                  }
+                ],
+                "committed": [
+                  {
+                    "phase": 0,
+                    "receiver": "R1",
+                    "sender": "A"
+                  },
+                  {
+                    "phase": 0,
+                    "receiver": "R2",
+                    "sender": "B"
+                  }
+                ],
+                "rejected": []
+              }
+            ],
+            "committed": [
+              {
+                "phase": 0,
+                "receiver": "R1",
+                "sender": "A"
+              },
+              {
+                "phase": 0,
+                "receiver": "R2",
+                "sender": "B"
+              }
+            ],
+            "unmet_demands": {}
+          }
+        },
+        {
+          "seq": 2,
+          "at_slot": 32,
+          "frame": 4,
+          "trigger": "topology_change",
+          "mode_before": "negotiate",
+          "mode_after": "negotiate",
+          "topology_before": [
+            "A-R1",
+            "B-R2"
+          ],
+          "topology_after": [
+            "A-R1",
+            "B-R2",
+            "A-R2",
+            "B-R1"
+          ],
+          "old_arrangement": "G1",
+          "new_arrangement": "G2",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "replan under new topology: reuse withdrawn, disjoint phases",
+          "collision_windows": [
+            {
+              "cid": "R2-exposure-CW1",
+              "start": 16,
+              "end": 25,
+              "phases": [
+                0
+              ],
+              "kind": "topology_interference_reuse",
+              "reason": "topology changed at slot 16; old arrangement G1 still executed until reconfiguration at 32",
+              "receivers": [
+                "R1",
+                "R2"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "conflict_slots": [
+                16,
+                24
+              ],
+              "realized_slots": [
+                16,
+                24
+              ],
+              "realized_collision_events": 2,
+              "realized_packets_lost": 4
+            }
+          ],
+          "static_violations": [],
+          "negotiation": {
+            "protocol": "claim-exchange-over-neighbor-links",
+            "topology_edges": [
+              "A-R1",
+              "A-R2",
+              "B-R1",
+              "B-R2"
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "claims": [
+                  {
+                    "phase": 0,
+                    "receiver": "R1",
+                    "sender": "A"
+                  },
+                  {
+                    "phase": 0,
+                    "receiver": "R2",
+                    "sender": "B"
+                  }
+                ],
+                "messages": [
+                  {
+                    "from": "A",
+                    "to": "R1",
+                    "type": "CLAIM",
+                    "phase": "0",
+                    "receiver": "R1"
+                  },
+                  {
+                    "from": "A",
+                    "to": "R2",
+                    "type": "CLAIM",
+                    "phase": "0",
+                    "receiver": "R1"
+                  },
+                  {
+                    "from": "B",
+                    "to": "R1",
+                    "type": "CLAIM",
+                    "phase": "0",
+                    "receiver": "R2"
+                  },
+                  {
+                    "from": "B",
+                    "to": "R2",
+                    "type": "CLAIM",
+                    "phase": "0",
+                    "receiver": "R2"
+                  }
+                ],
+                "committed": [
+                  {
+                    "phase": 0,
+                    "receiver": "R1",
+                    "sender": "A"
+                  }
+                ],
+                "rejected": [
+                  {
+                    "phase": 0,
+                    "receiver": "R2",
+                    "sender": "B"
+                  }
+                ]
+              },
+              {
+                "round": 2,
+                "claims": [
+                  {
+                    "phase": 1,
+                    "receiver": "R2",
+                    "sender": "B"
+                  }
+                ],
+                "messages": [
+                  {
+                    "from": "B",
+                    "to": "R1",
+                    "type": "CLAIM",
+                    "phase": "1",
+                    "receiver": "R2"
+                  },
+                  {
+                    "from": "B",
+                    "to": "R2",
+                    "type": "CLAIM",
+                    "phase": "1",
+                    "receiver": "R2"
+                  }
+                ],
+                "committed": [
+                  {
+                    "phase": 1,
+                    "receiver": "R2",
+                    "sender": "B"
+                  }
+                ],
+                "rejected": []
+              }
+            ],
+            "committed": [
+              {
+                "phase": 0,
+                "receiver": "R1",
+                "sender": "A"
+              },
+              {
+                "phase": 1,
+                "receiver": "R2",
+                "sender": "B"
+              }
+            ],
+            "unmet_demands": {}
+          }
+        }
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "slots": "0-7",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 1,
+          "slots": "8-15",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 2,
+          "slots": "16-23",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 0,
+          "col_A": 1,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 0,
+          "col_B": 1,
+          "to_B": 0,
+          "collision_slots": "16",
+          "db_slots": "-"
+        },
+        {
+          "frame": 3,
+          "slots": "24-31",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 0,
+          "col_A": 1,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 0,
+          "col_B": 1,
+          "to_B": 0,
+          "collision_slots": "24",
+          "db_slots": "-"
+        },
+        {
+          "frame": 4,
+          "slots": "32-39",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 5,
+          "slots": "40-47",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        }
+      ],
+      "slot_trace": [
+        {
+          "slot": 0,
+          "frame": 0,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 0,
+              "src": "A",
+              "dst": "R1",
+              "pid": 0,
+              "aid": "G1",
+              "phase": 0
+            },
+            {
+              "slot": 0,
+              "src": "B",
+              "dst": "R2",
+              "pid": 1,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            0,
+            1
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 1,
+          "frame": 0,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 2,
+          "frame": 0,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 3,
+          "frame": 0,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 4,
+          "frame": 0,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 5,
+          "frame": 0,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 6,
+          "frame": 0,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 7,
+          "frame": 0,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 8,
+          "frame": 1,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 8,
+              "src": "A",
+              "dst": "R1",
+              "pid": 2,
+              "aid": "G1",
+              "phase": 0
+            },
+            {
+              "slot": 8,
+              "src": "B",
+              "dst": "R2",
+              "pid": 3,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            2,
+            3
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 9,
+          "frame": 1,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 10,
+          "frame": 1,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 11,
+          "frame": 1,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 12,
+          "frame": 1,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 13,
+          "frame": 1,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 14,
+          "frame": 1,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 15,
+          "frame": 1,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 16,
+          "frame": 2,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 16,
+              "src": "A",
+              "dst": "R1",
+              "pid": 4,
+              "aid": "G1",
+              "phase": 0
+            },
+            {
+              "slot": 16,
+              "src": "B",
+              "dst": "R2",
+              "pid": 5,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [],
+          "collision_events": [
+            {
+              "slot": 16,
+              "phase": 0,
+              "receivers": [
+                "R1",
+                "R2"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "packets_lost": 2,
+              "pids": [
+                4,
+                5
+              ],
+              "double_booking": false
+            }
+          ],
+          "drops": [
+            {
+              "pid": 4,
+              "src": "A",
+              "dst": "R1",
+              "reason": "collision"
+            },
+            {
+              "pid": 5,
+              "src": "B",
+              "dst": "R2",
+              "reason": "collision"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 17,
+          "frame": 2,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 18,
+          "frame": 2,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 19,
+          "frame": 2,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 20,
+          "frame": 2,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 21,
+          "frame": 2,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 22,
+          "frame": 2,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 23,
+          "frame": 2,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 24,
+          "frame": 3,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 24,
+              "src": "A",
+              "dst": "R1",
+              "pid": 6,
+              "aid": "G1",
+              "phase": 0
+            },
+            {
+              "slot": 24,
+              "src": "B",
+              "dst": "R2",
+              "pid": 7,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [],
+          "collision_events": [
+            {
+              "slot": 24,
+              "phase": 0,
+              "receivers": [
+                "R1",
+                "R2"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "packets_lost": 2,
+              "pids": [
+                6,
+                7
+              ],
+              "double_booking": false
+            }
+          ],
+          "drops": [
+            {
+              "pid": 6,
+              "src": "A",
+              "dst": "R1",
+              "reason": "collision"
+            },
+            {
+              "pid": 7,
+              "src": "B",
+              "dst": "R2",
+              "reason": "collision"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 25,
+          "frame": 3,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 26,
+          "frame": 3,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 27,
+          "frame": 3,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 28,
+          "frame": 3,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 29,
+          "frame": 3,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 30,
+          "frame": 3,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 31,
+          "frame": 3,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 32,
+          "frame": 4,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 32,
+              "src": "A",
+              "dst": "R1",
+              "pid": 8,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            8
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 33,
+          "frame": 4,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 33,
+              "src": "B",
+              "dst": "R2",
+              "pid": 9,
+              "aid": "G2",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            9
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 34,
+          "frame": 4,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 35,
+          "frame": 4,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 36,
+          "frame": 4,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 37,
+          "frame": 4,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 38,
+          "frame": 4,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 39,
+          "frame": 4,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 40,
+          "frame": 5,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 40,
+              "src": "A",
+              "dst": "R1",
+              "pid": 10,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            10
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 41,
+          "frame": 5,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 41,
+              "src": "B",
+              "dst": "R2",
+              "pid": 11,
+              "aid": "G2",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            11
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 42,
+          "frame": 5,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 43,
+          "frame": 5,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 44,
+          "frame": 5,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 45,
+          "frame": 5,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 46,
+          "frame": 5,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 47,
+          "frame": 5,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        }
+      ],
+      "monitor_violations": []
+    },
+    {
+      "label": "act3",
+      "name": "V1 hidden shared-R / fixed / light load",
+      "metrics": {
+        "name": "V1 hidden shared-R / fixed / light load",
+        "mode": "fixed",
+        "horizon_slots": 64,
+        "frames": 8,
+        "senders": [
+          "A",
+          "B"
+        ],
+        "arrived": {
+          "A": 8,
+          "B": 8
+        },
+        "delivered": {
+          "A": 8,
+          "B": 8
+        },
+        "transmitted": {
+          "A": 8,
+          "B": 8
+        },
+        "collision_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "timeout_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "idle_grants": {
+          "A": 8,
+          "B": 8
+        },
+        "totals": {
+          "arrived": 16,
+          "delivered": 16,
+          "collision_loss": 0,
+          "timeout_loss": 0,
+          "lost": 0,
+          "collision_slots": 0,
+          "collision_event_slots": [],
+          "double_booking_violations": 0,
+          "safety_ok": true,
+          "reconfig_records": 1,
+          "collision_windows": 0,
+          "windows_with_realized_collisions": 0,
+          "realized_window_slot_hits": 0,
+          "mean_latency_slots": 0.5,
+          "throughput_packets_per_slot": 0.25,
+          "throughput_packets_per_frame": 2.0,
+          "delivery_ratio": 1.0,
+          "loss_ratio": 0.0,
+          "collision_loss_ratio": 0.0,
+          "timeout_loss_ratio": 0.0
+        }
+      },
+      "accounting": {
+        "arrived": 16,
+        "delivered": 16,
+        "collision": 0,
+        "timeout": 0,
+        "still_queued": 0,
+        "sum_outcomes": 16,
+        "transmitted": 16,
+        "delivered_plus_collision": 16
+      },
+      "topology_history": [
+        {
+          "at_slot": 0,
+          "edges": [
+            "A-R",
+            "B-R"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "seq": 1,
+          "at_slot": 0,
+          "frame": 0,
+          "trigger": "initial",
+          "mode_before": null,
+          "mode_after": "fixed",
+          "topology_before": [
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-R",
+            "B-R"
+          ],
+          "old_arrangement": null,
+          "new_arrangement": "G1",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "central fixed plan",
+          "collision_windows": [],
+          "static_violations": [],
+          "negotiation": null
+        }
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "slots": "0-7",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 1,
+          "slots": "8-15",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 2,
+          "slots": "16-23",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 3,
+          "slots": "24-31",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 4,
+          "slots": "32-39",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 5,
+          "slots": "40-47",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 6,
+          "slots": "48-55",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 7,
+          "slots": "56-63",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        }
+      ],
+      "slot_trace": [
+        {
+          "slot": 0,
+          "frame": 0,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 0,
+              "src": "A",
+              "dst": "R",
+              "pid": 0,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            0
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 1,
+          "frame": 0,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 1,
+              "src": "B",
+              "dst": "R",
+              "pid": 1,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            1
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 2,
+          "frame": 0,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 3,
+          "frame": 0,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 4,
+          "frame": 0,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 5,
+          "frame": 0,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 6,
+          "frame": 0,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 7,
+          "frame": 0,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 8,
+          "frame": 1,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 8,
+              "src": "A",
+              "dst": "R",
+              "pid": 2,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            2
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 9,
+          "frame": 1,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 9,
+              "src": "B",
+              "dst": "R",
+              "pid": 3,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            3
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 10,
+          "frame": 1,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 11,
+          "frame": 1,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 12,
+          "frame": 1,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 13,
+          "frame": 1,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 14,
+          "frame": 1,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 15,
+          "frame": 1,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 16,
+          "frame": 2,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 16,
+              "src": "A",
+              "dst": "R",
+              "pid": 4,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            4
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 17,
+          "frame": 2,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 17,
+              "src": "B",
+              "dst": "R",
+              "pid": 5,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            5
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 18,
+          "frame": 2,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 19,
+          "frame": 2,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 20,
+          "frame": 2,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 21,
+          "frame": 2,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 22,
+          "frame": 2,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 23,
+          "frame": 2,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 24,
+          "frame": 3,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 24,
+              "src": "A",
+              "dst": "R",
+              "pid": 6,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            6
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 25,
+          "frame": 3,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 25,
+              "src": "B",
+              "dst": "R",
+              "pid": 7,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            7
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 26,
+          "frame": 3,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 27,
+          "frame": 3,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 28,
+          "frame": 3,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 29,
+          "frame": 3,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 30,
+          "frame": 3,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 31,
+          "frame": 3,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 32,
+          "frame": 4,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 32,
+              "src": "A",
+              "dst": "R",
+              "pid": 8,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            8
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 33,
+          "frame": 4,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 33,
+              "src": "B",
+              "dst": "R",
+              "pid": 9,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            9
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 34,
+          "frame": 4,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 35,
+          "frame": 4,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 36,
+          "frame": 4,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 37,
+          "frame": 4,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 38,
+          "frame": 4,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 39,
+          "frame": 4,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 40,
+          "frame": 5,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 40,
+              "src": "A",
+              "dst": "R",
+              "pid": 10,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            10
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 41,
+          "frame": 5,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 41,
+              "src": "B",
+              "dst": "R",
+              "pid": 11,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            11
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 42,
+          "frame": 5,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 43,
+          "frame": 5,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 44,
+          "frame": 5,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 45,
+          "frame": 5,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 46,
+          "frame": 5,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 47,
+          "frame": 5,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 48,
+          "frame": 6,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 48,
+              "src": "A",
+              "dst": "R",
+              "pid": 12,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            12
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 49,
+          "frame": 6,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 49,
+              "src": "B",
+              "dst": "R",
+              "pid": 13,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            13
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 50,
+          "frame": 6,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 51,
+          "frame": 6,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 52,
+          "frame": 6,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 53,
+          "frame": 6,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 54,
+          "frame": 6,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 55,
+          "frame": 6,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 56,
+          "frame": 7,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 56,
+              "src": "A",
+              "dst": "R",
+              "pid": 14,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            14
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 57,
+          "frame": 7,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 57,
+              "src": "B",
+              "dst": "R",
+              "pid": 15,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            15
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 58,
+          "frame": 7,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 59,
+          "frame": 7,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 60,
+          "frame": 7,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 61,
+          "frame": 7,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 62,
+          "frame": 7,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 63,
+          "frame": 7,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        }
+      ],
+      "monitor_violations": []
+    },
+    {
+      "label": "act4",
+      "name": "V2 hidden shared-R / fixed / overload -> timeouts",
+      "metrics": {
+        "name": "V2 hidden shared-R / fixed / overload -> timeouts",
+        "mode": "fixed",
+        "horizon_slots": 32,
+        "frames": 4,
+        "senders": [
+          "A",
+          "B"
+        ],
+        "arrived": {
+          "A": 8,
+          "B": 8
+        },
+        "delivered": {
+          "A": 4,
+          "B": 4
+        },
+        "transmitted": {
+          "A": 4,
+          "B": 4
+        },
+        "collision_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "timeout_loss": {
+          "A": 4,
+          "B": 4
+        },
+        "idle_grants": {
+          "A": 0,
+          "B": 0
+        },
+        "totals": {
+          "arrived": 16,
+          "delivered": 8,
+          "collision_loss": 0,
+          "timeout_loss": 8,
+          "lost": 8,
+          "collision_slots": 0,
+          "collision_event_slots": [],
+          "double_booking_violations": 0,
+          "safety_ok": true,
+          "reconfig_records": 1,
+          "collision_windows": 0,
+          "windows_with_realized_collisions": 0,
+          "realized_window_slot_hits": 0,
+          "mean_latency_slots": 0.5,
+          "throughput_packets_per_slot": 0.25,
+          "throughput_packets_per_frame": 2.0,
+          "delivery_ratio": 0.5,
+          "loss_ratio": 0.5,
+          "collision_loss_ratio": 0.0,
+          "timeout_loss_ratio": 0.5
+        }
+      },
+      "accounting": {
+        "arrived": 16,
+        "delivered": 8,
+        "collision": 0,
+        "timeout": 8,
+        "still_queued": 0,
+        "sum_outcomes": 16,
+        "transmitted": 8,
+        "delivered_plus_collision": 8
+      },
+      "topology_history": [
+        {
+          "at_slot": 0,
+          "edges": [
+            "A-R",
+            "B-R"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "seq": 1,
+          "at_slot": 0,
+          "frame": 0,
+          "trigger": "initial",
+          "mode_before": null,
+          "mode_after": "fixed",
+          "topology_before": [
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-R",
+            "B-R"
+          ],
+          "old_arrangement": null,
+          "new_arrangement": "G1",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "",
+          "collision_windows": [],
+          "static_violations": [],
+          "negotiation": null
+        }
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "slots": "0-7",
+          "arr_A": 2,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 1,
+          "arr_B": 2,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 1,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 1,
+          "slots": "8-15",
+          "arr_A": 2,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 1,
+          "arr_B": 2,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 1,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 2,
+          "slots": "16-23",
+          "arr_A": 2,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 1,
+          "arr_B": 2,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 1,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 3,
+          "slots": "24-31",
+          "arr_A": 2,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 1,
+          "arr_B": 2,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 1,
+          "collision_slots": "-",
+          "db_slots": "-"
+        }
+      ],
+      "slot_trace": [
+        {
+          "slot": 0,
+          "frame": 0,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 0,
+              "src": "A",
+              "dst": "R",
+              "pid": 0,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            0
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 1,
+          "frame": 0,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 1,
+              "src": "B",
+              "dst": "R",
+              "pid": 2,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            2
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 2,
+          "frame": 0,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 3,
+          "frame": 0,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 4,
+          "frame": 0,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 5,
+          "frame": 0,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 6,
+          "frame": 0,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 7,
+          "frame": 0,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [
+            {
+              "pid": 1,
+              "src": "A",
+              "dst": "R",
+              "reason": "timeout"
+            },
+            {
+              "pid": 3,
+              "src": "B",
+              "dst": "R",
+              "reason": "timeout"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 8,
+          "frame": 1,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 8,
+              "src": "A",
+              "dst": "R",
+              "pid": 4,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            4
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 9,
+          "frame": 1,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 9,
+              "src": "B",
+              "dst": "R",
+              "pid": 6,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            6
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 10,
+          "frame": 1,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 11,
+          "frame": 1,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 12,
+          "frame": 1,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 13,
+          "frame": 1,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 14,
+          "frame": 1,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 15,
+          "frame": 1,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [
+            {
+              "pid": 5,
+              "src": "A",
+              "dst": "R",
+              "reason": "timeout"
+            },
+            {
+              "pid": 7,
+              "src": "B",
+              "dst": "R",
+              "reason": "timeout"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 16,
+          "frame": 2,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 16,
+              "src": "A",
+              "dst": "R",
+              "pid": 8,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            8
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 17,
+          "frame": 2,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 17,
+              "src": "B",
+              "dst": "R",
+              "pid": 10,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            10
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 18,
+          "frame": 2,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 19,
+          "frame": 2,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 20,
+          "frame": 2,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 21,
+          "frame": 2,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 22,
+          "frame": 2,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 23,
+          "frame": 2,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [
+            {
+              "pid": 9,
+              "src": "A",
+              "dst": "R",
+              "reason": "timeout"
+            },
+            {
+              "pid": 11,
+              "src": "B",
+              "dst": "R",
+              "reason": "timeout"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 24,
+          "frame": 3,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 24,
+              "src": "A",
+              "dst": "R",
+              "pid": 12,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            12
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 25,
+          "frame": 3,
+          "phase": 1,
+          "transmissions": [
+            {
+              "slot": 25,
+              "src": "B",
+              "dst": "R",
+              "pid": 14,
+              "aid": "G1",
+              "phase": 1
+            }
+          ],
+          "delivered_pids": [
+            14
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 26,
+          "frame": 3,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 27,
+          "frame": 3,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 28,
+          "frame": 3,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 29,
+          "frame": 3,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 30,
+          "frame": 3,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 31,
+          "frame": 3,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [
+            {
+              "pid": 13,
+              "src": "A",
+              "dst": "R",
+              "reason": "timeout"
+            },
+            {
+              "pid": 15,
+              "src": "B",
+              "dst": "R",
+              "reason": "timeout"
+            }
+          ],
+          "adoptions": []
+        }
+      ],
+      "monitor_violations": []
+    },
+    {
+      "label": "act5",
+      "name": "O1 lease overlap / compatible handover (safe)",
+      "metrics": {
+        "name": "O1 lease overlap / compatible handover (safe)",
+        "mode": "fixed",
+        "horizon_slots": 48,
+        "frames": 6,
+        "senders": [
+          "A",
+          "B"
+        ],
+        "arrived": {
+          "A": 6,
+          "B": 6
+        },
+        "delivered": {
+          "A": 6,
+          "B": 6
+        },
+        "transmitted": {
+          "A": 6,
+          "B": 6
+        },
+        "collision_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "timeout_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "idle_grants": {
+          "A": 4,
+          "B": 3
+        },
+        "totals": {
+          "arrived": 12,
+          "delivered": 12,
+          "collision_loss": 0,
+          "timeout_loss": 0,
+          "lost": 0,
+          "collision_slots": 0,
+          "collision_event_slots": [],
+          "double_booking_violations": 0,
+          "safety_ok": true,
+          "reconfig_records": 2,
+          "collision_windows": 0,
+          "windows_with_realized_collisions": 0,
+          "realized_window_slot_hits": 0,
+          "mean_latency_slots": 1.0,
+          "throughput_packets_per_slot": 0.25,
+          "throughput_packets_per_frame": 2.0,
+          "delivery_ratio": 1.0,
+          "loss_ratio": 0.0,
+          "collision_loss_ratio": 0.0,
+          "timeout_loss_ratio": 0.0
+        }
+      },
+      "accounting": {
+        "arrived": 12,
+        "delivered": 12,
+        "collision": 0,
+        "timeout": 0,
+        "still_queued": 0,
+        "sum_outcomes": 12,
+        "transmitted": 12,
+        "delivered_plus_collision": 12
+      },
+      "topology_history": [
+        {
+          "at_slot": 0,
+          "edges": [
+            "A-R",
+            "B-R"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "seq": 1,
+          "at_slot": 0,
+          "frame": 0,
+          "trigger": "initial",
+          "mode_before": null,
+          "mode_after": "fixed",
+          "topology_before": [
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-R",
+            "B-R"
+          ],
+          "old_arrangement": null,
+          "new_arrangement": "G1",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "",
+          "collision_windows": [],
+          "static_violations": [],
+          "negotiation": null
+        },
+        {
+          "seq": 2,
+          "at_slot": 16,
+          "frame": 2,
+          "trigger": "refresh",
+          "mode_before": "fixed",
+          "mode_after": "fixed",
+          "topology_before": [
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-R",
+            "B-R"
+          ],
+          "old_arrangement": "G1",
+          "new_arrangement": "G2",
+          "handover": "overlap_compatible",
+          "overlap": [
+            16,
+            32
+          ],
+          "note": "lease-overlap handover with phase-ownership preserved",
+          "collision_windows": [],
+          "static_violations": [],
+          "negotiation": null
+        }
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "slots": "0-7",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 1,
+          "slots": "8-15",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 2,
+          "slots": "16-23",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 3,
+          "slots": "24-31",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 4,
+          "slots": "32-39",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 5,
+          "slots": "40-47",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        }
+      ],
+      "slot_trace": [
+        {
+          "slot": 0,
+          "frame": 0,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 0,
+              "src": "A",
+              "dst": "R",
+              "pid": 0,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            0
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 1,
+          "frame": 0,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 2,
+          "frame": 0,
+          "phase": 2,
+          "transmissions": [
+            {
+              "slot": 2,
+              "src": "B",
+              "dst": "R",
+              "pid": 1,
+              "aid": "G1",
+              "phase": 2
+            }
+          ],
+          "delivered_pids": [
+            1
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 3,
+          "frame": 0,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 4,
+          "frame": 0,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 5,
+          "frame": 0,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 6,
+          "frame": 0,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 7,
+          "frame": 0,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 8,
+          "frame": 1,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 8,
+              "src": "A",
+              "dst": "R",
+              "pid": 2,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            2
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 9,
+          "frame": 1,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 10,
+          "frame": 1,
+          "phase": 2,
+          "transmissions": [
+            {
+              "slot": 10,
+              "src": "B",
+              "dst": "R",
+              "pid": 3,
+              "aid": "G1",
+              "phase": 2
+            }
+          ],
+          "delivered_pids": [
+            3
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 11,
+          "frame": 1,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 12,
+          "frame": 1,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 13,
+          "frame": 1,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 14,
+          "frame": 1,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 15,
+          "frame": 1,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 16,
+          "frame": 2,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 16,
+              "src": "A",
+              "dst": "R",
+              "pid": 4,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            4
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 17,
+          "frame": 2,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 18,
+          "frame": 2,
+          "phase": 2,
+          "transmissions": [
+            {
+              "slot": 18,
+              "src": "B",
+              "dst": "R",
+              "pid": 5,
+              "aid": "G1",
+              "phase": 2
+            }
+          ],
+          "delivered_pids": [
+            5
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 19,
+          "frame": 2,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 20,
+          "frame": 2,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": [
+            "B->G2@20"
+          ]
+        },
+        {
+          "slot": 21,
+          "frame": 2,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 22,
+          "frame": 2,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 23,
+          "frame": 2,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 24,
+          "frame": 3,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 24,
+              "src": "A",
+              "dst": "R",
+              "pid": 6,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            6
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 25,
+          "frame": 3,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 26,
+          "frame": 3,
+          "phase": 2,
+          "transmissions": [
+            {
+              "slot": 26,
+              "src": "B",
+              "dst": "R",
+              "pid": 7,
+              "aid": "G2",
+              "phase": 2
+            }
+          ],
+          "delivered_pids": [
+            7
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 27,
+          "frame": 3,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 28,
+          "frame": 3,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 29,
+          "frame": 3,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 30,
+          "frame": 3,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 31,
+          "frame": 3,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 32,
+          "frame": 4,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 32,
+              "src": "A",
+              "dst": "R",
+              "pid": 8,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            8
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 33,
+          "frame": 4,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 34,
+          "frame": 4,
+          "phase": 2,
+          "transmissions": [
+            {
+              "slot": 34,
+              "src": "B",
+              "dst": "R",
+              "pid": 9,
+              "aid": "G2",
+              "phase": 2
+            }
+          ],
+          "delivered_pids": [
+            9
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 35,
+          "frame": 4,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 36,
+          "frame": 4,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 37,
+          "frame": 4,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 38,
+          "frame": 4,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 39,
+          "frame": 4,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 40,
+          "frame": 5,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 40,
+              "src": "A",
+              "dst": "R",
+              "pid": 10,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            10
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 41,
+          "frame": 5,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 42,
+          "frame": 5,
+          "phase": 2,
+          "transmissions": [
+            {
+              "slot": 42,
+              "src": "B",
+              "dst": "R",
+              "pid": 11,
+              "aid": "G2",
+              "phase": 2
+            }
+          ],
+          "delivered_pids": [
+            11
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 43,
+          "frame": 5,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 44,
+          "frame": 5,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 45,
+          "frame": 5,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 46,
+          "frame": 5,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 47,
+          "frame": 5,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        }
+      ],
+      "monitor_violations": []
+    },
+    {
+      "label": "act6",
+      "name": "O2 lease overlap / incompatible reassignment (detected)",
+      "metrics": {
+        "name": "O2 lease overlap / incompatible reassignment (detected)",
+        "mode": "fixed",
+        "horizon_slots": 32,
+        "frames": 4,
+        "senders": [
+          "A",
+          "B"
+        ],
+        "arrived": {
+          "A": 4,
+          "B": 4
+        },
+        "delivered": {
+          "A": 3,
+          "B": 3
+        },
+        "transmitted": {
+          "A": 4,
+          "B": 4
+        },
+        "collision_loss": {
+          "A": 1,
+          "B": 1
+        },
+        "timeout_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "idle_grants": {
+          "A": 0,
+          "B": 0
+        },
+        "totals": {
+          "arrived": 8,
+          "delivered": 6,
+          "collision_loss": 2,
+          "timeout_loss": 0,
+          "lost": 2,
+          "collision_slots": 1,
+          "collision_event_slots": [
+            16
+          ],
+          "double_booking_violations": 1,
+          "safety_ok": false,
+          "reconfig_records": 2,
+          "collision_windows": 2,
+          "windows_with_realized_collisions": 1,
+          "realized_window_slot_hits": 1,
+          "mean_latency_slots": 1.0,
+          "throughput_packets_per_slot": 0.1875,
+          "throughput_packets_per_frame": 1.5,
+          "delivery_ratio": 0.75,
+          "loss_ratio": 0.25,
+          "collision_loss_ratio": 0.25,
+          "timeout_loss_ratio": 0.0
+        }
+      },
+      "accounting": {
+        "arrived": 8,
+        "delivered": 6,
+        "collision": 2,
+        "timeout": 0,
+        "still_queued": 0,
+        "sum_outcomes": 8,
+        "transmitted": 8,
+        "delivered_plus_collision": 8
+      },
+      "topology_history": [
+        {
+          "at_slot": 0,
+          "edges": [
+            "A-R",
+            "B-R"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "seq": 1,
+          "at_slot": 0,
+          "frame": 0,
+          "trigger": "initial",
+          "mode_before": null,
+          "mode_after": "fixed",
+          "topology_before": [
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-R",
+            "B-R"
+          ],
+          "old_arrangement": null,
+          "new_arrangement": "G1",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "",
+          "collision_windows": [],
+          "static_violations": [],
+          "negotiation": null
+        },
+        {
+          "seq": 2,
+          "at_slot": 16,
+          "frame": 2,
+          "trigger": "refresh",
+          "mode_before": "fixed",
+          "mode_after": "fixed",
+          "topology_before": [
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-R",
+            "B-R"
+          ],
+          "old_arrangement": "G1",
+          "new_arrangement": "G2",
+          "handover": "overlap_unsafe",
+          "overlap": [
+            16,
+            32
+          ],
+          "note": "incompatible lease overlap: phase 0 reassigned while A still on G0",
+          "collision_windows": [
+            {
+              "cid": "R2-transition-CW1",
+              "start": 16,
+              "end": 25,
+              "phases": [
+                0
+              ],
+              "kind": "same_receiver_double_booking",
+              "reason": "old G1 lease live until 32; new G2 starts at 16; mixed adoption may occur",
+              "receivers": [
+                "R"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "conflict_slots": [
+                16,
+                24
+              ],
+              "realized_slots": [
+                16
+              ],
+              "realized_collision_events": 1,
+              "realized_packets_lost": 2
+            },
+            {
+              "cid": "R2-transition-CW2",
+              "start": 18,
+              "end": 27,
+              "phases": [
+                2
+              ],
+              "kind": "same_receiver_double_booking",
+              "reason": "old G1 lease live until 32; new G2 starts at 16; mixed adoption may occur",
+              "receivers": [
+                "R"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "conflict_slots": [
+                18,
+                26
+              ],
+              "realized_slots": [],
+              "realized_collision_events": 0,
+              "realized_packets_lost": 0
+            }
+          ],
+          "static_violations": [
+            {
+              "slot": 16,
+              "frame": 2,
+              "phase": 0,
+              "receiver": "R",
+              "senders": [
+                "A",
+                "B"
+              ],
+              "arrangement_ids": [
+                "G1",
+                "G2"
+              ],
+              "context": "transition_static"
+            },
+            {
+              "slot": 18,
+              "frame": 2,
+              "phase": 2,
+              "receiver": "R",
+              "senders": [
+                "A",
+                "B"
+              ],
+              "arrangement_ids": [
+                "G1",
+                "G2"
+              ],
+              "context": "transition_static"
+            }
+          ],
+          "negotiation": null
+        }
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "slots": "0-7",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 1,
+          "slots": "8-15",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        },
+        {
+          "frame": 2,
+          "slots": "16-23",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 0,
+          "col_A": 1,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 0,
+          "col_B": 1,
+          "to_B": 0,
+          "collision_slots": "16",
+          "db_slots": "16"
+        },
+        {
+          "frame": 3,
+          "slots": "24-31",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 1,
+          "col_A": 0,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 1,
+          "col_B": 0,
+          "to_B": 0,
+          "collision_slots": "-",
+          "db_slots": "-"
+        }
+      ],
+      "slot_trace": [
+        {
+          "slot": 0,
+          "frame": 0,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 0,
+              "src": "A",
+              "dst": "R",
+              "pid": 0,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            0
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 1,
+          "frame": 0,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 2,
+          "frame": 0,
+          "phase": 2,
+          "transmissions": [
+            {
+              "slot": 2,
+              "src": "B",
+              "dst": "R",
+              "pid": 1,
+              "aid": "G1",
+              "phase": 2
+            }
+          ],
+          "delivered_pids": [
+            1
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 3,
+          "frame": 0,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 4,
+          "frame": 0,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 5,
+          "frame": 0,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 6,
+          "frame": 0,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 7,
+          "frame": 0,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 8,
+          "frame": 1,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 8,
+              "src": "A",
+              "dst": "R",
+              "pid": 2,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            2
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 9,
+          "frame": 1,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 10,
+          "frame": 1,
+          "phase": 2,
+          "transmissions": [
+            {
+              "slot": 10,
+              "src": "B",
+              "dst": "R",
+              "pid": 3,
+              "aid": "G1",
+              "phase": 2
+            }
+          ],
+          "delivered_pids": [
+            3
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 11,
+          "frame": 1,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 12,
+          "frame": 1,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 13,
+          "frame": 1,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 14,
+          "frame": 1,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 15,
+          "frame": 1,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 16,
+          "frame": 2,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 16,
+              "src": "A",
+              "dst": "R",
+              "pid": 4,
+              "aid": "G1",
+              "phase": 0
+            },
+            {
+              "slot": 16,
+              "src": "B",
+              "dst": "R",
+              "pid": 5,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [],
+          "collision_events": [
+            {
+              "slot": 16,
+              "phase": 0,
+              "receivers": [
+                "R"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "packets_lost": 2,
+              "pids": [
+                4,
+                5
+              ],
+              "double_booking": true
+            }
+          ],
+          "drops": [
+            {
+              "pid": 4,
+              "src": "A",
+              "dst": "R",
+              "reason": "collision"
+            },
+            {
+              "pid": 5,
+              "src": "B",
+              "dst": "R",
+              "reason": "collision"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 17,
+          "frame": 2,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 18,
+          "frame": 2,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 19,
+          "frame": 2,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 20,
+          "frame": 2,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": [
+            "A->G2@20"
+          ]
+        },
+        {
+          "slot": 21,
+          "frame": 2,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 22,
+          "frame": 2,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 23,
+          "frame": 2,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 24,
+          "frame": 3,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 24,
+              "src": "B",
+              "dst": "R",
+              "pid": 7,
+              "aid": "G2",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [
+            7
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 25,
+          "frame": 3,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 26,
+          "frame": 3,
+          "phase": 2,
+          "transmissions": [
+            {
+              "slot": 26,
+              "src": "A",
+              "dst": "R",
+              "pid": 6,
+              "aid": "G2",
+              "phase": 2
+            }
+          ],
+          "delivered_pids": [
+            6
+          ],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 27,
+          "frame": 3,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 28,
+          "frame": 3,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 29,
+          "frame": 3,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 30,
+          "frame": 3,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 31,
+          "frame": 3,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        }
+      ],
+      "monitor_violations": [
+        {
+          "slot": 16,
+          "frame": 2,
+          "phase": 0,
+          "receiver": "R",
+          "senders": [
+            "A",
+            "B"
+          ],
+          "arrangement_ids": [
+            "G1",
+            "G2"
+          ],
+          "context": "runtime"
+        }
+      ]
+    },
+    {
+      "label": "act7",
+      "name": "V3 hidden shared-R / greedy reuse -> collisions (negative control)",
+      "metrics": {
+        "name": "V3 hidden shared-R / greedy reuse -> collisions (negative control)",
+        "mode": "greedy",
+        "horizon_slots": 32,
+        "frames": 4,
+        "senders": [
+          "A",
+          "B"
+        ],
+        "arrived": {
+          "A": 4,
+          "B": 4
+        },
+        "delivered": {
+          "A": 0,
+          "B": 0
+        },
+        "transmitted": {
+          "A": 4,
+          "B": 4
+        },
+        "collision_loss": {
+          "A": 4,
+          "B": 4
+        },
+        "timeout_loss": {
+          "A": 0,
+          "B": 0
+        },
+        "idle_grants": {
+          "A": 0,
+          "B": 0
+        },
+        "totals": {
+          "arrived": 8,
+          "delivered": 0,
+          "collision_loss": 8,
+          "timeout_loss": 0,
+          "lost": 8,
+          "collision_slots": 4,
+          "collision_event_slots": [
+            0,
+            8,
+            16,
+            24
+          ],
+          "double_booking_violations": 4,
+          "safety_ok": false,
+          "reconfig_records": 1,
+          "collision_windows": 1,
+          "windows_with_realized_collisions": 1,
+          "realized_window_slot_hits": 4,
+          "mean_latency_slots": null,
+          "throughput_packets_per_slot": 0.0,
+          "throughput_packets_per_frame": 0.0,
+          "delivery_ratio": 0.0,
+          "loss_ratio": 1.0,
+          "collision_loss_ratio": 1.0,
+          "timeout_loss_ratio": 0.0
+        }
+      },
+      "accounting": {
+        "arrived": 8,
+        "delivered": 0,
+        "collision": 8,
+        "timeout": 0,
+        "still_queued": 0,
+        "sum_outcomes": 8,
+        "transmitted": 8,
+        "delivered_plus_collision": 8
+      },
+      "topology_history": [
+        {
+          "at_slot": 0,
+          "edges": [
+            "A-R",
+            "B-R"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "seq": 1,
+          "at_slot": 0,
+          "frame": 0,
+          "trigger": "initial",
+          "mode_before": null,
+          "mode_after": "greedy",
+          "topology_before": [
+            "A-R",
+            "B-R"
+          ],
+          "topology_after": [
+            "A-R",
+            "B-R"
+          ],
+          "old_arrangement": null,
+          "new_arrangement": "G1",
+          "handover": "barrier",
+          "overlap": null,
+          "note": "autonomous same-phase reuse",
+          "collision_windows": [
+            {
+              "cid": "R1-plan-CW1",
+              "start": 0,
+              "end": 25,
+              "phases": [
+                0
+              ],
+              "kind": "same_receiver_double_booking",
+              "reason": "conflicts admitted by new arrangement G1 under current topology",
+              "receivers": [
+                "R"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "conflict_slots": [
+                0,
+                8,
+                16,
+                24
+              ],
+              "realized_slots": [
+                0,
+                8,
+                16,
+                24
+              ],
+              "realized_collision_events": 4,
+              "realized_packets_lost": 8
+            }
+          ],
+          "static_violations": [],
+          "negotiation": null
+        }
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "slots": "0-7",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 0,
+          "col_A": 1,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 0,
+          "col_B": 1,
+          "to_B": 0,
+          "collision_slots": "0",
+          "db_slots": "0"
+        },
+        {
+          "frame": 1,
+          "slots": "8-15",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 0,
+          "col_A": 1,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 0,
+          "col_B": 1,
+          "to_B": 0,
+          "collision_slots": "8",
+          "db_slots": "8"
+        },
+        {
+          "frame": 2,
+          "slots": "16-23",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 0,
+          "col_A": 1,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 0,
+          "col_B": 1,
+          "to_B": 0,
+          "collision_slots": "16",
+          "db_slots": "16"
+        },
+        {
+          "frame": 3,
+          "slots": "24-31",
+          "arr_A": 1,
+          "tx_A": 1,
+          "ok_A": 0,
+          "col_A": 1,
+          "to_A": 0,
+          "arr_B": 1,
+          "tx_B": 1,
+          "ok_B": 0,
+          "col_B": 1,
+          "to_B": 0,
+          "collision_slots": "24",
+          "db_slots": "24"
+        }
+      ],
+      "slot_trace": [
+        {
+          "slot": 0,
+          "frame": 0,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 0,
+              "src": "A",
+              "dst": "R",
+              "pid": 0,
+              "aid": "G1",
+              "phase": 0
+            },
+            {
+              "slot": 0,
+              "src": "B",
+              "dst": "R",
+              "pid": 1,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [],
+          "collision_events": [
+            {
+              "slot": 0,
+              "phase": 0,
+              "receivers": [
+                "R"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "packets_lost": 2,
+              "pids": [
+                0,
+                1
+              ],
+              "double_booking": true
+            }
+          ],
+          "drops": [
+            {
+              "pid": 0,
+              "src": "A",
+              "dst": "R",
+              "reason": "collision"
+            },
+            {
+              "pid": 1,
+              "src": "B",
+              "dst": "R",
+              "reason": "collision"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 1,
+          "frame": 0,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 2,
+          "frame": 0,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 3,
+          "frame": 0,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 4,
+          "frame": 0,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 5,
+          "frame": 0,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 6,
+          "frame": 0,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 7,
+          "frame": 0,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 8,
+          "frame": 1,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 8,
+              "src": "A",
+              "dst": "R",
+              "pid": 2,
+              "aid": "G1",
+              "phase": 0
+            },
+            {
+              "slot": 8,
+              "src": "B",
+              "dst": "R",
+              "pid": 3,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [],
+          "collision_events": [
+            {
+              "slot": 8,
+              "phase": 0,
+              "receivers": [
+                "R"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "packets_lost": 2,
+              "pids": [
+                2,
+                3
+              ],
+              "double_booking": true
+            }
+          ],
+          "drops": [
+            {
+              "pid": 2,
+              "src": "A",
+              "dst": "R",
+              "reason": "collision"
+            },
+            {
+              "pid": 3,
+              "src": "B",
+              "dst": "R",
+              "reason": "collision"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 9,
+          "frame": 1,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 10,
+          "frame": 1,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 11,
+          "frame": 1,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 12,
+          "frame": 1,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 13,
+          "frame": 1,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 14,
+          "frame": 1,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 15,
+          "frame": 1,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 16,
+          "frame": 2,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 16,
+              "src": "A",
+              "dst": "R",
+              "pid": 4,
+              "aid": "G1",
+              "phase": 0
+            },
+            {
+              "slot": 16,
+              "src": "B",
+              "dst": "R",
+              "pid": 5,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [],
+          "collision_events": [
+            {
+              "slot": 16,
+              "phase": 0,
+              "receivers": [
+                "R"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "packets_lost": 2,
+              "pids": [
+                4,
+                5
+              ],
+              "double_booking": true
+            }
+          ],
+          "drops": [
+            {
+              "pid": 4,
+              "src": "A",
+              "dst": "R",
+              "reason": "collision"
+            },
+            {
+              "pid": 5,
+              "src": "B",
+              "dst": "R",
+              "reason": "collision"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 17,
+          "frame": 2,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 18,
+          "frame": 2,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 19,
+          "frame": 2,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 20,
+          "frame": 2,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 21,
+          "frame": 2,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 22,
+          "frame": 2,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 23,
+          "frame": 2,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 24,
+          "frame": 3,
+          "phase": 0,
+          "transmissions": [
+            {
+              "slot": 24,
+              "src": "A",
+              "dst": "R",
+              "pid": 6,
+              "aid": "G1",
+              "phase": 0
+            },
+            {
+              "slot": 24,
+              "src": "B",
+              "dst": "R",
+              "pid": 7,
+              "aid": "G1",
+              "phase": 0
+            }
+          ],
+          "delivered_pids": [],
+          "collision_events": [
+            {
+              "slot": 24,
+              "phase": 0,
+              "receivers": [
+                "R"
+              ],
+              "senders": [
+                "A",
+                "B"
+              ],
+              "packets_lost": 2,
+              "pids": [
+                6,
+                7
+              ],
+              "double_booking": true
+            }
+          ],
+          "drops": [
+            {
+              "pid": 6,
+              "src": "A",
+              "dst": "R",
+              "reason": "collision"
+            },
+            {
+              "pid": 7,
+              "src": "B",
+              "dst": "R",
+              "reason": "collision"
+            }
+          ],
+          "adoptions": []
+        },
+        {
+          "slot": 25,
+          "frame": 3,
+          "phase": 1,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 26,
+          "frame": 3,
+          "phase": 2,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 27,
+          "frame": 3,
+          "phase": 3,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 28,
+          "frame": 3,
+          "phase": 4,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 29,
+          "frame": 3,
+          "phase": 5,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 30,
+          "frame": 3,
+          "phase": 6,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        },
+        {
+          "slot": 31,
+          "frame": 3,
+          "phase": 7,
+          "transmissions": [],
+          "delivered_pids": [],
+          "collision_events": [],
+          "drops": [],
+          "adoptions": []
+        }
+      ],
+      "monitor_violations": [
+        {
+          "slot": 0,
+          "frame": 0,
+          "phase": 0,
+          "receiver": "R",
+          "senders": [
+            "A",
+            "B"
+          ],
+          "arrangement_ids": [
+            "G1"
+          ],
+          "context": "runtime"
+        },
+        {
+          "slot": 8,
+          "frame": 1,
+          "phase": 0,
+          "receiver": "R",
+          "senders": [
+            "A",
+            "B"
+          ],
+          "arrangement_ids": [
+            "G1"
+          ],
+          "context": "runtime"
+        },
+        {
+          "slot": 16,
+          "frame": 2,
+          "phase": 0,
+          "receiver": "R",
+          "senders": [
+            "A",
+            "B"
+          ],
+          "arrangement_ids": [
+            "G1"
+          ],
+          "context": "runtime"
+        },
+        {
+          "slot": 24,
+          "frame": 3,
+          "phase": 0,
+          "receiver": "R",
+          "senders": [
+            "A",
+            "B"
+          ],
+          "arrangement_ids": [
+            "G1"
+          ],
+          "context": "runtime"
+        }
+      ]
+    }
+  ]
+}

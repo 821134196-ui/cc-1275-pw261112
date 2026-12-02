@@ -1,0 +1,5 @@
+frame,slots,arrived_A,transmitted_A,delivered_A,collision_loss_A,timeout_loss_A,idle_grants_A,arrived_B,transmitted_B,delivered_B,collision_loss_B,timeout_loss_B,idle_grants_B,collision_slots,double_booking_slots
+0,0-7,1,1,0,1,0,0,1,1,0,1,0,0,0,0
+1,8-15,1,1,0,1,0,0,1,1,0,1,0,0,8,8
+2,16-23,1,1,0,1,0,0,1,1,0,1,0,0,16,16
+3,24-31,1,1,0,1,0,0,1,1,0,1,0,0,24,24
